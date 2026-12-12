@@ -1,74 +1,18 @@
-# Based on https://github.com/eclipse-platform/eclipse.platform.releng.aggregator/blob/master/eclipse.platform.releng.tychoeclipsebuilder/eclipse.platform.repository/platform.p2.inf
+# See https://github.com/eclipse-packaging/packages/blob/master/packages/org.eclipse.epp.package.committers.product/epp.p2.inf
 instructions.configure=\
-addRepository(type:0,location:https${#58}//download.eclipse.org/eclipse/updates/latest,name:Eclipse Project Latest,enabled:true);\
-addRepository(type:1,location:https${#58}//download.eclipse.org/eclipse/updates/latest,name:Eclipse Project Latest,enabled:true);\
-addRepository(type:0,location:https${#58}//download.eclipse.org/releases/latest,name:Eclipse Latest Simultaneous Releases,enabled:true);\
-addRepository(type:1,location:https${#58}//download.eclipse.org/releases/latest,name:Eclipse Latest Simultaneous Releases,enabled:true);\
-addRepository(type:0,location:https${#58}//gnl42.github.io/QuickImage2-update,name:QuickImage,enabled:true);\
-addRepository(type:1,location:https${#58}//gnl42.github.io/QuickImage2-update,name:QuickImage,enabled:true);\
-addRepository(type:0,location:https${#58}//raw.githubusercontent.com/iloveeclipse/plugins/latest,name:AnyEdit Tools,enabled:true);\
-addRepository(type:1,location:https${#58}//raw.githubusercontent.com/iloveeclipse/plugins/latest,name:AnyEdit Tools,enabled:true);\
-addRepository(type:0,location:https${#58}//download.eclipse.org/egit/updates,name:Eclipse EGit/JGit,enabled:true);\
-addRepository(type:1,location:https${#58}//download.eclipse.org/egit/updates,name:Eclipse EGit/JGit,enabled:true);\
-addRepository(type:0,location:https${#58}//de-jcup.github.io/update-site-eclipse-batch-editor/update-site,name:Batch Editor,enabled:true);\
-addRepository(type:1,location:https${#58}//de-jcup.github.io/update-site-eclipse-batch-editor/update-site,name:Batch Editor,enabled:true);\
-addRepository(type:0,location:https${#58}//de-jcup.github.io/update-site-eclipse-bash-editor/update-site,name:Bash Editor,enabled:true);\
-addRepository(type:1,location:https${#58}//de-jcup.github.io/update-site-eclipse-bash-editor/update-site,name:Bash Editor,enabled:true);\
-addRepository(type:0,location:https${#58}//download.eclipse.org/mylyn/releases/latest,name:Eclipse Mylyn,enabled:true);\
-addRepository(type:1,location:https${#58}//download.eclipse.org/mylyn/releases/latest,name:Eclipse Mylyn,enabled:true);\
-addRepository(type:0,location:http${#58}//javahexeditor.sourceforge.net/update,name:Java Hex Editor,enabled:true);\
-addRepository(type:1,location:http${#58}//javahexeditor.sourceforge.net/update,name:Java Hex Editor,enabled:true);\
-addRepository(type:0,location:http${#58}//dadacoalition.org/yedit,name:YEdit,enabled:true);\
-addRepository(type:1,location:http${#58}//dadacoalition.org/yedit,name:YEdit,enabled:true);\
-addRepository(type:0,location:https${#58}//de-jcup.github.io/update-site-eclipse-jenkins-editor/update-site/,name:Jenkins Editor,enabled:true);\
-addRepository(type:1,location:https${#58}//de-jcup.github.io/update-site-eclipse-jenkins-editor/update-site/,name:Jenkins Editor,enabled:true);\
-addRepository(type:0,location:https${#58}//resheim.net/p2/eclipse-timekeeper,name:Timekeeper,enabled:true);\
-addRepository(type:1,location:https${#58}//resheim.net/p2/eclipse-timekeeper,name:Timekeeper,enabled:true);\
-addRepository(type:0,location:https${#58}//spotbugs.github.io/eclipse,name:SpotBugs,enabled:true);\
-addRepository(type:1,location:https${#58}//spotbugs.github.io/eclipse,name:SpotBugs,enabled:true);\
   mkdir(path:${installFolder}/dropins);
-requires.1.namespace=org.eclipse.equinox.p2.iu
-requires.1.name=toolingorg.eclipse.platform.configuration.macosx
-requires.1.filter=(osgi.os=macosx)
-requires.1.range=[1.0.0,1.0.0]
-requires.1.greedy=true
-
-requires.2.namespace=org.eclipse.equinox.p2.iu
-requires.2.name=toolingorg.eclipse.platform.configuration
-requires.2.filter=(!(osgi.os=macosx))
-requires.2.range=[1.0.0,1.0.0]
-requires.2.greedy=true
-
-units.1.id=toolingorg.eclipse.platform.configuration.macosx
-units.1.version=1.0.0
-units.1.provides.1.namespace=org.eclipse.equinox.p2.iu
-units.1.provides.1.name=toolingorg.eclipse.platform.configuration.macosx
-units.1.provides.1.version=1.0.0
-units.1.filter=(osgi.os=macosx)
-units.1.touchpoint.id=org.eclipse.equinox.p2.osgi
-units.1.touchpoint.version=1.0.0
-units.1.instructions.configure=setProgramProperty(propName:osgi.instance.area.default,propValue:@user.home/Documents/workspace);
-#ln(linkTarget:Eclipse.app/Contents/MacOS/eclipse,targetDir:${installFolder},linkName:eclipse,force:true);
-units.1.instructions.unconfigure=setProgramProperty(propName:osgi.instance.area.default,propValue:);
-#org.eclipse.equinox.p2.touchpoint.natives.remove(path:${installFolder}/eclipse);
-
-units.2.id=toolingorg.eclipse.platform.configuration
-units.2.version=1.0.0
-units.2.provides.1.namespace=org.eclipse.equinox.p2.iu
-units.2.provides.1.name=toolingorg.eclipse.platform.configuration
-units.2.provides.1.version=1.0.0
-units.2.filter=(!(osgi.os=macosx))
-units.2.touchpoint.id=org.eclipse.equinox.p2.osgi
-units.2.touchpoint.version=1.0.0
-units.2.instructions.configure=setProgramProperty(propName:osgi.instance.area.default,propValue:@user.home/workspace);
-units.2.instructions.unconfigure=setProgramProperty(propName:osgi.instance.area.default,propValue:);
-
-# Set the product property type
-properties.0.name = org.eclipse.equinox.p2.type.product
-properties.0.value = true
 
 properties.1.name = org.eclipse.equinox.p2.description
-properties.1.value = An IDE built on Eclipse
+properties.1.value = 2027-03 Release of the Eclipse Committers package.
 
 properties.2.name = org.eclipse.equinox.p2.provider
-properties.2.value = Holger Voormann
+properties.2.value = Eclipse Packaging Project
+
+properties.3.name = org.eclipse.update.install.sources
+properties.3.value = true
+
+# Specify this as a requirement with a version range rather than as <plugin id="slf4j.simple"/> in the product.
+# This way we can specify a version range that allows the logger bundle to be updated without requiring the product to be updated.
+requires.1.namespace = org.eclipse.equinox.p2.iu
+requires.1.name = slf4j.simple
+requires.1.range = [2.0.0,3.0.0)
