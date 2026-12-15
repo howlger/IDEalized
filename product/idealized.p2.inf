@@ -1,12 +1,12 @@
-# See https://github.com/eclipse-packaging/packages/blob/master/packages/org.eclipse.epp.package.committers.product/epp.p2.inf
+# Adapted from https://github.com/eclipse-packaging/packages/blob/master/packages/org.eclipse.epp.package.committers.product/epp.p2.inf
 instructions.configure=\
   mkdir(path:${installFolder}/dropins);
 
 properties.1.name = org.eclipse.equinox.p2.description
-properties.1.value = 2027-03 Release of the Eclipse Committers package.
+properties.1.value = An IDE built on Eclipse
 
 properties.2.name = org.eclipse.equinox.p2.provider
-properties.2.value = Eclipse Packaging Project
+properties.2.value = Holger Voormann
 
 properties.3.name = org.eclipse.update.install.sources
 properties.3.value = true
